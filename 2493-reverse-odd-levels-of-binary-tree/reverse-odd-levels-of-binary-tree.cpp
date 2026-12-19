@@ -11,17 +11,32 @@
  */
 class Solution {
 public:
-    void dfs(TreeNode* l,TreeNode* r,int level){
-        if(!r||!l) return;
-        if(level%2){
-            swap(l->val,r->val);
-        }
-        dfs(l->left,r->right,level+1);
-        dfs(l->right,r->left,level+1);
-    }
     TreeNode* reverseOddLevels(TreeNode* root) {
         if(!root) return root;
-        dfs(root->left,root->right,1);
+        queue<TreeNode*> q;
+        q.push(root);
+        int level=0;
+        while(!q.empty()){
+            int n=q.size();
+            vector<TreeNode*> current;
+            for(int i=0;i<n;i++){
+                TreeNode* node=q.front();
+                q.pop();
+                current.push_back(node);
+                if(node->left) q.push(node->left);
+                if(node->right) q.push(node->right);
+            }
+            if(level%2){
+                int left=0;
+                int right=current.size()-1;
+                while(left<right){
+                    swap(current[left]->val,current[right]->val);
+                    left++;
+                    right--;
+                }
+            }
+            level++;
+        }
         return root;
     }
 };
