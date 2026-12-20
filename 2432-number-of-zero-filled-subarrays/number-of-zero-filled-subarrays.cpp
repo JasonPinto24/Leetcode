@@ -1,0 +1,19 @@
+class Solution {
+public:
+    long long zeroFilledSubarray(vector<int>& nums) {
+        long long ans=0;
+        long long curr=0;
+        int n=nums.size();
+        for(int i=0;i<n;i++){
+            if(nums[i]==0){
+                curr++;
+            }
+            else{
+                ans+=curr*(curr+1)/2;
+                curr=0;
+            }
+        }
+        ans+=curr*(curr+1)/2;
+        return ans;
+    }
+};
